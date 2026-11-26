@@ -54,10 +54,13 @@ Monitoring & Evidently + logs & Custom dashboards & Fast drift reports & 008 pro
 
 \section{Evaluation integrity}\label{sec:integrity}
 Generalisation to unseen cities is the central claim, so the data split is part of the architecture
-(\cref{fig:split}). Lusaka and Dakar are read only by the single frozen evaluation run at CP7. All
-tuning, threshold selection, early stopping and model selection use spatial-block validation inside the
-six training cities. Leave-one-city-out (LOCO) folds measure transfer during development. Splits and
-evaluation code are frozen at CP4; changing them afterwards requires a new ADR.
+(\cref{fig:split}). Leave-one-city-out (LOCO) folds measure transfer during development.
+
+\begin{warnbox}[Held-out cities]
+Lusaka and Dakar are read only by the single frozen evaluation run at CP7. All tuning, threshold
+selection, early stopping and model selection use spatial-block validation inside the six training
+cities. Splits and evaluation code are frozen at CP4; changing them afterwards requires a new ADR.
+\end{warnbox}
 
 \begin{figure}[ht]
 \centering

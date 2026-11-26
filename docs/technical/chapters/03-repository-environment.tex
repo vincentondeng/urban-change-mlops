@@ -26,8 +26,8 @@ urban_change_detection_mlops/
 
 \section{Python environment}
 \begin{itemize}
-  \item \textbf{Interpreter.} Python 3.11, matching CI (\code{actions/setup-python}) and the
-    \code{python:3.11-slim} serving image. Locally a conda prefix \code{.py311/} supplies the
+  \item \textbf{Interpreter.} Python 3.11, the version used by CI and by the serving image
+    (\code{python:3.11-slim}). Locally a conda prefix \code{.py311/} supplies the
     interpreter and \code{make setup} builds \code{.venv/} from it; the Makefile falls back to
     \code{python3} where \code{.py311/} is absent.
   \item \textbf{CPU-only PyTorch.} Installed from the PyTorch CPU wheel index before the package

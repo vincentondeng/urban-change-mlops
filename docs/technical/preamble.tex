@@ -44,6 +44,7 @@
 \captionsetup{font={small,sf},labelfont={bf,color=ucmblue},labelsep=quad}
 \arrayrulecolor{ucmblue!70}
 \setlength{\parskip}{3pt}
+\setlength{\emergencystretch}{3em}  % long code paths otherwise overrun the margin
 
 % ---------- headings ----------
 \titleformat{\chapter}[display]
@@ -56,10 +57,10 @@
            at (1.9,0.38) {\MakeLowercase{\chaptertitlename}};
    \end{tikzpicture}}
   {8pt}
-  {\fontsize{26}{30}\selectfont\bfseries}
+  {\fontsize{26}{30}\selectfont\bfseries\raggedright\hyphenpenalty=10000}
   [\vspace{4pt}{\color{ucmblue!25}\titlerule[0.8pt]}]
 \titleformat{name=\chapter,numberless}[display]
-  {\sffamily\color{ink}}{}{0pt}{\fontsize{26}{30}\selectfont\bfseries}
+  {\sffamily\color{ink}}{}{0pt}{\fontsize{26}{30}\selectfont\bfseries\raggedright\hyphenpenalty=10000}
   [\vspace{4pt}{\color{ucmblue!25}\titlerule[0.8pt]}]
 \titlespacing*{\chapter}{0pt}{0pt}{26pt}
 \titleformat{\section}{\sffamily\Large\bfseries\color{ink}}
@@ -69,7 +70,7 @@
 \titlespacing*{\section}{0pt}{18pt}{6pt}
 
 % table of contents
-\titlecontents{chapter}[2.2em]{\addvspace{8pt}\sffamily\bfseries\color{ink}}
+\titlecontents{chapter}[2.2em]{\addvspace{4pt}\sffamily\bfseries\color{ink}}
   {\contentslabel[\textcolor{ucmamber}{\thecontentslabel}]{2.2em}}{}
   {\hfill\contentspage}
 \titlecontents{section}[4.6em]{\sffamily\small}
@@ -114,7 +115,6 @@
 % ---------- TikZ styles (use these in every figure) ----------
 \tikzset{
   >=Stealth,
-  every node/.style={font=\sffamily},
   stage/.style={rectangle, rounded corners=3pt, draw=ucmblue, fill=ucmlight, thick,
                 minimum height=9mm, minimum width=22mm, align=center, font=\sffamily\small},
   store/.style={cylinder, shape border rotate=90, aspect=0.25, draw=ucmgrey, fill=white, thick,

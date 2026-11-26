@@ -1,0 +1,34 @@
+\contentsline {chapter}{Revision history}{i}{chapter*.1}%
+\contentsline {chapter}{\numberline {1}Introduction}{1}{chapter.1}%
+\contentsline {section}{\numberline {1.1}Problem}{1}{section.1.1}%
+\contentsline {section}{\numberline {1.2}Users and the decision supported}{1}{section.1.2}%
+\contentsline {section}{\numberline {1.3}Success criteria}{1}{section.1.3}%
+\contentsline {section}{\numberline {1.4}Scope}{1}{section.1.4}%
+\contentsline {section}{\numberline {1.5}Delivery plan}{2}{section.1.5}%
+\contentsline {section}{\numberline {1.6}Responsible use}{2}{section.1.6}%
+\contentsline {chapter}{\numberline {2}System architecture}{3}{chapter.2}%
+\contentsline {section}{\numberline {2.1}Lifecycle overview}{3}{section.2.1}%
+\contentsline {section}{\numberline {2.2}Tooling decisions}{4}{section.2.2}%
+\contentsline {section}{\numberline {2.3}Evaluation integrity}{4}{section.2.3}%
+\contentsline {chapter}{\numberline {3}Repository and development environment}{6}{chapter.3}%
+\contentsline {section}{\numberline {3.1}Repository layout}{6}{section.3.1}%
+\contentsline {section}{\numberline {3.2}Python environment}{6}{section.3.2}%
+\contentsline {section}{\numberline {3.3}Commands}{7}{section.3.3}%
+\contentsline {section}{\numberline {3.4}Local data and experiment stores}{7}{section.3.4}%
+\contentsline {section}{\numberline {3.5}Pipeline definition}{8}{section.3.5}%
+\contentsline {section}{\numberline {3.6}Continuous integration}{8}{section.3.6}%
+\contentsline {section}{\numberline {3.7}Quality gates at commit time}{8}{section.3.7}%
+\contentsline {section}{\numberline {3.8}CP0 verification}{8}{section.3.8}%
+\contentsline {chapter}{\numberline {4}Data}{9}{chapter.4}%
+\contentsline {chapter}{\numberline {5}Labels}{10}{chapter.5}%
+\contentsline {chapter}{\numberline {6}Evaluation protocol}{11}{chapter.6}%
+\contentsline {chapter}{\numberline {7}Models}{12}{chapter.7}%
+\contentsline {chapter}{\numberline {8}Cross-city results}{13}{chapter.8}%
+\contentsline {chapter}{\numberline {9}Serving and CI/CD}{14}{chapter.9}%
+\contentsline {chapter}{\numberline {10}Monitoring and operations}{15}{chapter.10}%
+\contentsline {chapter}{\numberline {11}Cost}{16}{chapter.11}%
+\contentsline {section}{\numberline {11.1}Budget and controls}{16}{section.11.1}%
+\contentsline {section}{\numberline {11.2}Spend by checkpoint}{16}{section.11.2}%
+\contentsline {chapter}{\numberline {12}Handover}{17}{chapter.12}%
+\contentsline {chapter}{\numberline {A}Architecture decision records}{18}{appendix.A}%
+\contentsfinish
