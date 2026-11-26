@@ -1,0 +1,61 @@
+% cover.tex -- full-bleed Sentinel-2 cover. Image: scripts/make_cover_image.py
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture, overlay]
+  % imagery
+  \node[inner sep=0, anchor=center] at (current page.center)
+    {\includegraphics[width=\paperwidth,height=\paperheight]{figures/cover.jpg}};
+  % tint + ink fade from the bottom
+  \fill[ink, opacity=0.30] (current page.south west) rectangle (current page.north east);
+  \fill[ink, opacity=0.96] (current page.south west) rectangle ($(current page.south east)+(0,7.5)$);
+  \fill[ink, opacity=0.96, path fading=north]
+    ($(current page.south west)+(0,7.5)$) rectangle ($(current page.south east)+(0,17.5)$);
+  \fill[ink, opacity=0.75, path fading=south]
+    (current page.north west) rectangle ($(current page.north east)+(0,-3.2)$);
+
+  % tile grid motif: 2.56 km tiles, two flagged as change
+  \begin{scope}[shift={($(current page.north west)+(9.2,-3.4)$)}]
+    \foreach \i in {0,...,4} \foreach \j in {0,...,3}
+      \draw[white, opacity=0.35, line width=0.4pt] (\i*2.2,-\j*2.2) rectangle ++(2.2,-2.2);
+    \fill[ucmamber, opacity=0.32] (2*2.2,-1*2.2) rectangle ++(2.2,-2.2);
+    \draw[ucmamber, line width=1.4pt] (2*2.2,-1*2.2) rectangle ++(2.2,-2.2);
+    \fill[ucmamber, opacity=0.32] (3*2.2,-2*2.2) rectangle ++(2.2,-2.2);
+    \draw[ucmamber, line width=1.4pt] (3*2.2,-2*2.2) rectangle ++(2.2,-2.2);
+    \node[anchor=north west, font=\sffamily\scriptsize\bfseries, text=white, fill=ucmamber,
+          inner sep=2.5pt] at (2*2.2+0.08,-1*2.2-0.08) {CHANGE};
+  \end{scope}
+
+  % top bar
+  \node[anchor=north west, font=\sffamily\small\bfseries, text=ucmamber]
+    at ($(current page.north west)+(2.2,-1.6)$) {\textls[220]{TECHNICAL DOCUMENTATION}};
+  \node[anchor=north east, font=\sffamily\footnotesize, text=white, draw=white, rounded corners=2pt,
+        inner xsep=6pt, inner ysep=3pt]
+    at ($(current page.north east)+(-2.2,-1.5)$) {v\docversion\ \textperiodcentered\ \doccheckpoint};
+
+  % title block
+  \begin{scope}[shift={($(current page.south west)+(2.2,1.6)$)}]
+    \node[anchor=south west, inner sep=0, text width=15.5cm, text=white, align=left,
+          font=\sffamily\bfseries\fontsize{46}{50}\selectfont] (title) at (0,7.0)
+      {Urban Change\\Detection \textcolor{ucmamber}{MLOps}};
+    \fill[ucmamber] (0,6.35) rectangle (3.2,6.47);
+    \node[anchor=north west, inner sep=0, text width=13.5cm, text=white!85!ucmlight,
+          font=\sffamily\large, align=left] at (0,5.9)
+      {Detecting new settlement growth across African cities from Sentinel-2 \mbox{imagery} ---
+       built, evaluated and operated as a production machine-learning system.};
+    % meta row
+    \foreach \x/\lab/\val in {0/Author/Vincent Ondeng, 5.4/Status/{Living document, v\docversion},
+                             10.8/Updated/\today} {
+      \node[anchor=north west, inner sep=0, font=\sffamily\scriptsize\bfseries, text=ucmamber]
+        at (\x,2.6) {\textls[150]{\MakeUppercase{\lab}}};
+      \node[anchor=north west, inner sep=0, font=\sffamily\normalsize, text=white] at (\x,2.1) {\val};
+    }
+    \draw[white, opacity=0.25] (0,1.1) -- (16.6,1.1);
+  \end{scope}
+
+  % credit
+  \node[anchor=south west, font=\sffamily\tiny, text=white, opacity=0.65, align=left]
+    at ($(current page.south west)+(2.2,1.3)$)
+    {Cover: Nairobi, Kenya --- Sentinel-2 L2A true colour, 14 September 2024 (tile 37MBU).
+     Contains modified Copernicus Sentinel data 2024. Tile grid and change flags are illustrative.};
+\end{tikzpicture}
+\end{titlepage}

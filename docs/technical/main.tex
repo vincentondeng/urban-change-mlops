@@ -6,14 +6,9 @@
 \newcommand{\docversion}{0.1}
 \newcommand{\doccheckpoint}{CP0}
 
-\title{\textbf{Urban Change Detection MLOps}\\[4pt]
-  \large Technical Documentation\\[2pt]
-  \normalsize Bi-temporal change detection from Sentinel-2 as a production ML system}
-\author{Vincent Ondeng}
-\date{Version \docversion{} --- through \doccheckpoint{} --- \today}
-
 \begin{document}
-\maketitle
+\input{cover}
+\pagenumbering{roman}
 
 \chapter*{Revision history}
 \addcontentsline{toc}{chapter}{Revision history}
@@ -32,6 +27,7 @@ Version & Checkpoint & Date & Changes \\
 \end{center}
 
 \tableofcontents
+\cleardoublepage\pagenumbering{arabic}
 
 \input{chapters/01-introduction}
 \input{chapters/02-architecture}
