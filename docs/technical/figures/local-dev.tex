@@ -1,0 +1,18 @@
+\begin{tikzpicture}[node distance=6mm and 10mm]
+  \node[stage, minimum width=30mm] (repo) {Working tree\\\scriptsize code, params, dvc.lock};
+  \node[stage, below left=12mm and 2mm of repo] (venv) {\code{.venv}\\\scriptsize Python 3.11, CPU torch};
+  \node[stage, below right=12mm and 2mm of repo] (cmd) {\code{make} targets};
+  \node[store, right=32mm of repo] (git) {Git\\remote};
+  \node[store, below right=8mm and 16mm of cmd] (dvcs) {DVC store\\\scriptsize \textasciitilde/.ucm-dvc-store};
+  \node[store, below=10mm of cmd] (mlf) {MLflow\\\scriptsize mlflow.db +\\\scriptsize mlartifacts/};
+
+  \begin{scope}[on background layer]
+    \node[group, fit=(repo)(venv)(cmd)(mlf), label={[note]above left:developer machine}] {};
+  \end{scope}
+
+  \draw[flow] (repo) -- node[note,above]{push (code only)} (git);
+  \draw[flow] (venv) -- node[note,above]{runs} (cmd);
+  \draw[flow] (cmd) -- node[note,right,pos=0.4]{\ dvc push / pull} (dvcs);
+  \draw[flow] (cmd) -- node[note,right]{log runs} (mlf);
+  \draw[dflow] (repo) -- (cmd);
+\end{tikzpicture}

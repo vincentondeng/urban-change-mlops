@@ -1,0 +1,12 @@
+\chapter{Architecture decision records}\label{app:adr}
+Full records live in \code{docs/adr/}. This appendix summarises the accepted ones.
+
+\section*{ADR-001: data versioning --- accepted 2026-11-27}
+DVC, chosen over Git LFS (GitHub's 1 GB free quota is too small) and lakeFS (needs a server). A local
+remote in \code{.dvc/config.local} until the CP2 full ingest, then a Terraform-managed GCS bucket at
+about \$0.40 per month for 20 GB.
+
+\section*{ADR-002: experiment tracking and registry --- accepted 2026-11-27}
+MLflow with a local SQLite backend and local artefacts, chosen over a hosted MLflow (Cloud SQL costs
+money even when idle) and Weights \& Biases (no self-hosted registry). Registered model artefacts are
+copied to GCS before CP8 so CI and Cloud Run can reach them.

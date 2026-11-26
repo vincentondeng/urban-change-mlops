@@ -1,0 +1,35 @@
+\chapter{Cost}\label{ch:cost}
+\emph{Updated at every checkpoint from \code{docs/cost_ledger.md}.}
+
+\section{Budget and controls}
+The cloud budget cap is \$100, against an estimate of about \$30 (inception report, Appendix B.2).
+Cost is treated as a design constraint:
+\begin{itemize}
+  \item Imagery is read as windowed COG requests over each city's area of interest, not as full scenes.
+  \item Every stage is first built on a one-city fixture (Kigali) before scaling to eight cities.
+  \item Experiments run on free notebook GPUs; paid L4 spot time is used only for the CP6 runs and
+    only after explicit approval.
+  \item Tracking is local (MLflow + SQLite), so no tracking server is running.
+  \item Serving uses Cloud Run with \code{min-instances=0} and a CPU-only image.
+  \item CI uses CPU wheels, a pip cache, a timeout and cancellation of superseded runs.
+  \item Google Cloud budget alerts at \$10, \$25, \$50 and \$100 must exist before the first billable
+    resource.
+\end{itemize}
+
+\section{Spend by checkpoint}
+\begin{center}\small
+\begin{tabular}{@{}l r r l@{}}
+\toprule
+Checkpoint & Cap (cumulative) & Actual (cumulative) & Main items \\
+\midrule
+CP0 & \$0 & \$0.00 & --- \\
+CP1 & \$0 & & \\
+CP2 & \$1 & & GCS storage \\
+CP3--CP4 & \$1 & & \\
+CP5 & \$5 & & \\
+CP6 & \$30 & & L4 spot GPU-hours \\
+CP7--CP8 & \$35 & & Cloud Run, Artifact Registry \\
+CP9--CP10 & \$40 & & \\
+\bottomrule
+\end{tabular}
+\end{center}

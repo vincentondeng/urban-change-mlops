@@ -1,0 +1,54 @@
+% Technical documentation -- updated at the end of every checkpoint (see docs/CHECKPOINTS.md).
+% Build: make docs   ->  docs/technical/build/main.pdf
+\documentclass[11pt,a4paper,oneside]{report}
+\input{preamble}
+
+\newcommand{\docversion}{0.1}
+\newcommand{\doccheckpoint}{CP0}
+
+\title{\textbf{Urban Change Detection MLOps}\\[4pt]
+  \large Technical Documentation\\[2pt]
+  \normalsize Bi-temporal change detection from Sentinel-2 as a production ML system}
+\author{Vincent Ondeng}
+\date{Version \docversion{} --- through \doccheckpoint{} --- \today}
+
+\begin{document}
+\maketitle
+
+\chapter*{Revision history}
+\addcontentsline{toc}{chapter}{Revision history}
+\markboth{Revision history}{}
+One row per checkpoint. Each row lists the chapters added or changed.
+
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}l l l X@{}}
+\toprule
+Version & Checkpoint & Date & Changes \\
+\midrule
+0.1 & CP0 & 2026-11-27 & Initial document: introduction, architecture, repository and environment,
+  cost; placeholders for later chapters. \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\tableofcontents
+
+\input{chapters/01-introduction}
+\input{chapters/02-architecture}
+\input{chapters/03-repository-environment}
+\input{chapters/04-data}
+\input{chapters/05-labels}
+\input{chapters/06-evaluation}
+\input{chapters/07-models}
+\input{chapters/08-results}
+\input{chapters/09-serving-cicd}
+\input{chapters/10-monitoring-operations}
+\input{chapters/11-cost}
+\input{chapters/12-handover}
+
+\appendix
+\input{chapters/A-decisions}
+
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+\end{document}

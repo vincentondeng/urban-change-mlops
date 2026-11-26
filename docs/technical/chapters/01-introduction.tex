@@ -1,0 +1,82 @@
+\chapter{Introduction}\label{ch:intro}
+
+\section{Problem}
+Many African cities grow faster than official maps and building registers can be updated, and much of
+the growth is unplanned. Planners, housing agencies and humanitarian teams need to know \emph{where new
+building is happening} so they can direct field verification, services and investment. Sentinel-2
+imagery~\cite{drusch2012sentinel2} arrives every few days at \SI{10}{m} resolution, but turning it into
+current change maps still takes manual work.
+
+Models trained in one city often degrade sharply in another because roofing materials, vegetation,
+density and imaging conditions differ. The task this system solves is therefore:
+\begin{quote}
+Detect where new built-up area has appeared between two dates, reliably enough to act on, in cities not
+seen during training, and keep the result up to date without manual effort.
+\end{quote}
+
+\section{Users and the decision supported}
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}l X@{}}
+\toprule
+Primary user & An urban analytics team that prioritises field verification \\
+Decision & Which districts to inspect first each quarter \\
+Cost of a false alarm & Wasted inspection effort \\
+Cost of a miss & Unmonitored growth in informal or at-risk areas \\
+\bottomrule
+\end{tabularx}
+\end{center}
+Because each flagged area costs field time, the system fixes \emph{precision} at an operating point and
+reports recall honestly.
+
+\section{Success criteria}\label{sec:targets}
+Targets were proposed in the inception report (v0.1, 2026-11-26) and are measured as shown in
+\cref{tab:targets}. Any change is recorded in the change log of \code{docs/CHECKPOINTS.md}.
+
+\begin{table}[ht]
+\centering\small
+\caption{Success criteria and where each is measured.}\label{tab:targets}
+\begin{tabularx}{\linewidth}{@{}l X l l@{}}
+\toprule
+Criterion & Target & Evaluated on & Checkpoint \\
+\midrule
+Detection quality & F1 $\geq 0.70$ and $\geq +10$ points over the baseline & Held-out cities & CP7 \\
+Actionable precision & Precision $\geq 0.80$ at the chosen threshold & Held-out cities & CP7 \\
+Calibration & ECE $\leq 0.05$ & Held-out cities & CP7 \\
+Latency & p95 $\leq \SI{20}{s}$ per $10\times\SI{10}{km}$ tile & Deployed service & CP8 \\
+Cost & $\leq \$0.10$ per \SI{1000}{km^2} (compute) & Deployed service & CP8 \\
+Reproducibility & Clean clone to trained model in one command & Fresh machine & CP10 \\
+Release safety & No model reaches production if metrics regress & CI/CD & CP8 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Scope}
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}X X@{}}
+\toprule
+In scope & Out of scope \\
+\midrule
+6 training cities and 2 fully held-out test cities & Building-level vectorisation and typology \\
+Bi-temporal change detection from Sentinel-2 & Sub-metre imagery \\
+Versioned data, tracked experiments, model registry & Production front end beyond a demo map \\
+Containerised inference API and CI/CD & Legal or regulatory use of outputs \\
+Drift monitoring, runbook, handover pack & Continuous labelling operations \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\section{Delivery plan}
+Work is split into eleven checkpoints, each ending on checkable exit criteria
+(\code{docs/CHECKPOINTS.md}). \Cref{fig:timeline} shows them against the ten-week plan.
+
+\begin{figure}[ht]
+\centering
+\input{figures/timeline}
+\caption{Checkpoints over the ten-week plan. Filled bars are complete; the diamond marks a payment
+milestone.}\label{fig:timeline}
+\end{figure}
+
+\section{Responsible use}
+Maps of settlement growth can affect vulnerable communities. Outputs are reported at coarse spatial units
+and are not designed for enforcement or eviction decisions. Every data source and its licence is listed
+in the data card, and the model card states intended use, performance by context and known limits.

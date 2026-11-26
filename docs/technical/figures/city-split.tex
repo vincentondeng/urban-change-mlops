@@ -1,0 +1,36 @@
+\begin{tikzpicture}[font=\footnotesize]
+  % training cities: 4x4 tile grid, last column = validation block
+  \foreach \c/\name [count=\i from 0] in {a/Nairobi, b/Kampala, c/Dar es Salaam, d/Addis Ababa, e/Kigali, f/Accra} {
+    \pgfmathsetmacro{\x}{mod(\i,3)*3.3}
+    \pgfmathsetmacro{\y}{-floor(\i/3)*2.6}
+    \begin{scope}[shift={(\x,\y)}]
+      \foreach \u in {0,...,3} \foreach \v in {0,...,3} {
+        \ifnum\u=3
+          \fill[ucmamber!45] (\u*0.42,\v*0.42) rectangle ++(0.38,0.38);
+        \else
+          \fill[ucmblue!35] (\u*0.42,\v*0.42) rectangle ++(0.38,0.38);
+        \fi
+      }
+      \node[anchor=north] at (0.82,-0.05) {\name};
+    \end{scope}
+  }
+  % held-out cities
+  \begin{scope}[shift={(10.4,0)}]
+    \foreach \name [count=\i from 0] in {Lusaka, Dakar} {
+      \begin{scope}[shift={(0,-\i*2.6)}]
+        \foreach \u in {0,...,3} \foreach \v in {0,...,3}
+          \fill[ucmred!45] (\u*0.42,\v*0.42) rectangle ++(0.38,0.38);
+        \node[anchor=north] at (0.82,-0.05) {\name};
+      \end{scope}
+    }
+  \end{scope}
+  \draw[ucmgrey, dashed] (9.85,1.9) -- (9.85,-3.4);
+  \node[note] at (4.1,2.15) {training cities (LOCO folds during development)};
+  \node[note] at (11.25,2.15) {held out (CP7 only)};
+  % legend
+  \begin{scope}[shift={(0,-3.9)}]
+    \fill[ucmblue!35] (0,0) rectangle ++(0.3,0.3); \node[anchor=west] at (0.35,0.15) {train tiles};
+    \fill[ucmamber!45] (2.6,0) rectangle ++(0.3,0.3); \node[anchor=west] at (2.95,0.15) {spatial validation block};
+    \fill[ucmred!45] (6.6,0) rectangle ++(0.3,0.3); \node[anchor=west] at (6.95,0.15) {held-out test};
+  \end{scope}
+\end{tikzpicture}

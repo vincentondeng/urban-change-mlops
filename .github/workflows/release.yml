@@ -1,0 +1,11 @@
+name: release
+on:
+  push:
+    tags: ["v*"]
+jobs:
+  build-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -f docker/Dockerfile.serve -t urban-change-mlops:${{ github.ref_name }} .
+      - run: echo "TODO - scan image, push, deploy to staging, run load/contract tests, canary promote"

@@ -1,0 +1,31 @@
+\begin{tikzpicture}[node distance=7mm and 6mm]
+  % top row
+  \node[ext]   (stac)  {Sentinel-2\\STAC};
+  \node[stage, right=of stac]  (ing) {Ingest};
+  \node[stage, right=of ing]   (val) {Validate};
+  \node[stage, right=of val]   (ver) {Version\\(DVC)};
+  \node[stage, right=of ver]   (trn) {Train \&\\track};
+  % bottom row (right to left)
+  \node[gate,  below=12mm of trn] (gate) {Eval\\gate};
+  \node[stage, left=11mm of gate] (reg) {Register};
+  \node[stage, left=of reg]    (dep) {Deploy};
+  \node[stage, left=of dep]    (mon) {Monitor};
+  % stores
+  \node[store, above=6mm of ver] (dvc) {DVC\\remote};
+  \node[store, above=6mm of trn] (mlf) {MLflow};
+  \node[ext,   left=of mon] (usr) {Users /\\API};
+
+  \draw[flow] (stac) -- (ing);
+  \draw[flow] (ing) -- (val);
+  \draw[flow] (val) -- (ver);
+  \draw[flow] (ver) -- (trn);
+  \draw[flow] (trn) -- (gate);
+  \draw[flow] (gate) -- node[note,above]{pass} (reg);
+  \draw[flow] (reg) -- (dep);
+  \draw[flow] (dep) -- (mon);
+  \draw[flow] (dep.south) |- ++(0,-5mm) -| (usr.south);
+  \draw[dflow] (ver) -- (dvc);
+  \draw[dflow] (trn) -- (mlf);
+  \draw[->, thick, ucmred] (gate.east) -- ++(6mm,0) node[note,right,text=ucmred]{fail:\\blocked};
+  \draw[dflow] (mon.north) -- ++(0,4mm) -| node[note,pos=0.25,above]{drift alert $\rightarrow$ retrain} (val.south);
+\end{tikzpicture}

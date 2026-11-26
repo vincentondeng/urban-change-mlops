@@ -1,0 +1,23 @@
+# Pipeline: ingest -> validate -> train -> eval. Replace "cmd" lines as modules are implemented.
+stages:
+  ingest:
+    cmd: python -m ucm.ingest.run
+    deps: [src/ucm/ingest]
+    params: [data]
+    outs: [data/raw]
+  validate:
+    cmd: python -m ucm.validation.run
+    deps: [data/raw, src/ucm/validation]
+    outs: [data/interim]
+  train:
+    cmd: python -m ucm.train
+    deps: [data/interim, src/ucm/train.py, src/ucm/models]
+    params: [model, train]
+    outs: [artifacts/model]
+  eval:
+    cmd: python -m ucm.evaluate
+    deps: [artifacts/model, data/interim, src/ucm/evaluate.py]
+    params: [eval]
+    metrics:
+      - reports/metrics.json:
+          cache: false

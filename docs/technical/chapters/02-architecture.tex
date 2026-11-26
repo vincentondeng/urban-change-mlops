@@ -1,0 +1,67 @@
+\chapter{System architecture}\label{ch:arch}
+
+\section{Lifecycle overview}
+The system is a pipeline of eight stages (\cref{fig:pipeline}). Each stage is a module in
+\code{src/ucm/}, a DVC stage in \code{dvc.yaml}, and a \code{make} target, so local runs and CI execute
+the same commands.
+
+\begin{figure}[ht]
+\centering
+\input{figures/pipeline}
+\caption{End-to-end lifecycle. Solid arrows are data and model flow; the dashed arrow is the retraining
+loop triggered by monitoring. The diamond is the metric gate that blocks a regressing model.}
+\label{fig:pipeline}
+\end{figure}
+
+\begin{description}[style=nextline,leftmargin=1.2cm]
+  \item[Ingest (\code{ucm.ingest})] STAC search of Sentinel-2 L2A, windowed reads of each city's area of
+    interest, cloud-masked seasonal composites for 2018 and 2023.
+  \item[Validate (\code{ucm.validation})] Cloud fraction, co-registration offset, duplicate and corrupt
+    tiles, date gaps. A failing check stops the pipeline.
+  \item[Version (DVC)] Every dataset state is content-addressed and pinned by \code{dvc.lock}
+    (ADR-001).
+  \item[Train and track (\code{ucm.train}, MLflow)] PyTorch Lightning training; every run logs
+    parameters, metrics, git SHA and data hash (ADR-002, ADR-003).
+  \item[Evaluate and gate (\code{ucm.evaluate})] Frozen protocol with bootstrap intervals; CI fails if F1
+    or calibration regress beyond tolerance.
+  \item[Register] Approved models are promoted in the MLflow registry.
+  \item[Deploy (\code{ucm.serve})] FastAPI in a CPU container on Cloud Run, scaled to zero when idle
+    (ADR-004, ADR-005).
+  \item[Monitor (\code{ucm.monitoring})] Input and prediction drift against the training reference;
+    alerts trigger the runbook (ADR-008).
+\end{description}
+
+\section{Tooling decisions}
+\begin{table}[ht]
+\centering\small
+\caption{Tooling choices. Each links to an architecture decision record in \code{docs/adr/}.}
+\label{tab:tooling}
+\begin{tabularx}{\linewidth}{@{}l l l >{\raggedright\arraybackslash}X l@{}}
+\toprule
+Concern & Choice & Alternatives & Rationale & ADR / status \\
+\midrule
+Data versioning & DVC & Git LFS, lakeFS & Pipelines, free, any remote & 001 accepted \\
+Experiment tracking & MLflow (SQLite) & W\&B, hosted MLflow & Registry included, no server & 002 accepted \\
+Training & PyTorch Lightning & Plain PyTorch & Less boilerplate & 003 proposed \\
+Serving & FastAPI in Docker & TorchServe, BentoML & Simple, portable & 004 proposed \\
+Hosting & Cloud Run & Kubernetes, VM & Scale to zero & 005 proposed \\
+Infrastructure & Terraform & Click-ops, Pulumi & Reviewable, destroyable & 006 proposed \\
+CI/CD & GitHub Actions & GitLab CI & Repository integration & 007 proposed \\
+Monitoring & Evidently + logs & Custom dashboards & Fast drift reports & 008 proposed \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Evaluation integrity}\label{sec:integrity}
+Generalisation to unseen cities is the central claim, so the data split is part of the architecture
+(\cref{fig:split}). Lusaka and Dakar are read only by the single frozen evaluation run at CP7. All
+tuning, threshold selection, early stopping and model selection use spatial-block validation inside the
+six training cities. Leave-one-city-out (LOCO) folds measure transfer during development. Splits and
+evaluation code are frozen at CP4; changing them afterwards requires a new ADR.
+
+\begin{figure}[ht]
+\centering
+\input{figures/city-split}
+\caption{City split. Each training city holds out a contiguous spatial block (about 20\% of its tiles)
+for validation; two cities are held out entirely.}\label{fig:split}
+\end{figure}

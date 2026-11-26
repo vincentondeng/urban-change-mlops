@@ -1,0 +1,16 @@
+data:
+  cities_train: []        # fill in
+  cities_test: []         # held-out, never used for tuning
+  tile_size: 256
+  date_pairs: []
+model:
+  name: unet
+  encoder: resnet34
+train:
+  seed: 42
+  epochs: 30
+  batch_size: 16
+  lr: 0.0003
+eval:
+  threshold: 0.5
+  bootstrap_samples: 1000

@@ -1,0 +1,28 @@
+\begin{tikzpicture}[node distance=5mm and 8mm]
+  % triggers
+  \node[ext, minimum width=26mm] (pr)  {Pull request /\\push to main};
+  \node[ext, minimum width=26mm, below=9mm of pr] (pm) {PR touching\\models, train, params};
+  \node[ext, minimum width=26mm, below=9mm of pm] (tag) {Tag \code{v*}};
+  % ci
+  \node[stage, right=of pr]  (c1) {lint\\\scriptsize ruff};
+  \node[stage, right=of c1]  (c2) {types\\\scriptsize mypy};
+  \node[stage, right=of c2]  (c3) {tests\\\scriptsize pytest};
+  % gate
+  \node[stage, right=of pm]  (g1) {frozen eval\\\scriptsize gate fixture};
+  \node[gate,  right=of g1]  (g2) {regress?};
+  \node[stage, right=of g2, draw=ucmred, fill=ucmred!10] (g3) {fail PR};
+  % release
+  \node[stage, right=of tag] (r1) {build \&\\scan image};
+  \node[stage, right=of r1]  (r2) {deploy\\staging};
+  \node[stage, right=of r2]  (r3) {load \&\\contract tests};
+  \node[stage, right=of r3]  (r4) {canary\\promote};
+
+  \draw[flow] (pr) -- (c1); \draw[flow] (c1) -- (c2); \draw[flow] (c2) -- (c3);
+  \draw[flow] (pm) -- (g1); \draw[flow] (g1) -- (g2);
+  \draw[flow] (g2) -- node[note,above]{yes} (g3);
+  \draw[flow] (tag) -- (r1); \draw[flow] (r1) -- (r2); \draw[flow] (r2) -- (r3); \draw[flow] (r3) -- (r4);
+
+  \node[note, above=1mm of c2] {\textcolor{ucmgreen}{active from CP0}};
+  \node[note, above=1mm of g2] {\textcolor{ucmamber}{CP4}};
+  \node[note, above=1mm of r2] {\textcolor{ucmamber}{CP8}};
+\end{tikzpicture}

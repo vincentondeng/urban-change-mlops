@@ -1,0 +1,77 @@
+% preamble.tex -- packages, colours, diagram styles and macros for the technical documentation.
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[a4paper,margin=2.4cm]{geometry}
+\usepackage[dvipsnames,table]{xcolor}
+\usepackage{graphicx}
+\usepackage{booktabs,tabularx,longtable,array,multirow}
+\usepackage{enumitem}
+\usepackage{amsmath,amssymb}
+\usepackage{siunitx}
+\usepackage{listings}
+\usepackage{fancyhdr}
+\usepackage{caption}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,calc,shapes.geometric,shapes.misc,backgrounds}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,linkcolor=Blue,citecolor=OliveGreen,urlcolor=Blue]{hyperref}
+\usepackage{cleveref}
+
+\setlist{itemsep=2pt,topsep=4pt}
+\sisetup{group-separator={\,},group-minimum-digits=4}
+\captionsetup{font=small,labelfont=bf}
+
+% ---------- colours ----------
+\definecolor{ucmblue}{HTML}{1F4E79}
+\definecolor{ucmlight}{HTML}{DCE6F1}
+\definecolor{ucmgreen}{HTML}{2E7D32}
+\definecolor{ucmamber}{HTML}{B26A00}
+\definecolor{ucmred}{HTML}{B71C1C}
+\definecolor{ucmgrey}{HTML}{6B6B6B}
+\definecolor{codebg}{HTML}{F5F5F5}
+
+% ---------- headers ----------
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textcolor{ucmgrey}{UCM Technical Documentation}}
+\fancyhead[R]{\small\textcolor{ucmgrey}{\nouppercase{\leftmark}}}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\headheight}{14pt}
+
+% ---------- code listings ----------
+\lstset{
+  basicstyle=\ttfamily\small, backgroundcolor=\color{codebg}, frame=single, rulecolor=\color{ucmlight},
+  breaklines=true, columns=fullflexible, keepspaces=true, showstringspaces=false,
+  keywordstyle=\color{ucmblue}\bfseries, commentstyle=\color{ucmgrey}\itshape,
+  xleftmargin=4pt, xrightmargin=4pt, aboveskip=6pt, belowskip=6pt
+}
+
+% ---------- TikZ styles (use these in every figure for a consistent look) ----------
+\tikzset{
+  >=Stealth,
+  stage/.style={rectangle, rounded corners=3pt, draw=ucmblue, fill=ucmlight, thick,
+                minimum height=9mm, minimum width=22mm, align=center, font=\small},
+  store/.style={cylinder, shape border rotate=90, aspect=0.25, draw=ucmgrey, fill=white, thick,
+                minimum height=11mm, minimum width=16mm, align=center, font=\footnotesize},
+  gate/.style={diamond, aspect=1.6, draw=ucmamber, fill=ucmamber!12, thick, inner sep=1pt,
+               align=center, font=\footnotesize},
+  ext/.style={rectangle, draw=ucmgrey, dashed, thick, minimum height=8mm, align=center,
+              font=\footnotesize, fill=white},
+  note/.style={font=\scriptsize, text=ucmgrey, align=center},
+  flow/.style={->, thick, draw=ucmblue},
+  dflow/.style={->, thick, dashed, draw=ucmgrey},
+  group/.style={rectangle, rounded corners=5pt, draw=ucmgrey!60, fill=ucmgrey!5, inner sep=6pt},
+}
+
+% ---------- macros ----------
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\cp}[1]{\textbf{CP#1}}
+\newcommand{\done}{\textcolor{ucmgreen}{\textbf{done}}}
+\newcommand{\todo}[1]{\textcolor{ucmamber}{\textbf{[pending: #1]}}}
+% A chapter whose content arrives at a later checkpoint:
+\newcommand{\pendingchapter}[2]{%
+  \begin{center}\fcolorbox{ucmamber}{ucmamber!8}{\parbox{0.9\linewidth}{\small
+  \textbf{Pending --- written at #1.} #2}}\end{center}}
