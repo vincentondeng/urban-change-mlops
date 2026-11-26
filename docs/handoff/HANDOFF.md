@@ -14,10 +14,10 @@
   0 errors). Chapters 1–3, 11 (cost) and Appendix A written; 4–10 and 12 are placeholders. Five TikZ
   figures: timeline, pipeline, city split, local dev, CI.
 - CP1: report date 2026-11-26; repo URL and reviewer dropped (change log).
-- Git initialised, **no commit yet**.
+- Initial commit `bde6472` on `main` (77 files). Not pushed: user asked to hold off on GitHub.
 
 ## Next steps
-1. CP0: initial commit (once the user approves), create the GitHub repo, push, confirm `ci.yml` is green.
+1. CP0: when the user says so, create the GitHub repo, push, confirm `ci.yml` is green.
 2. CP0: Google Cloud project + budget alerts $10/25/50/100 before anything billable (user does this in
    the console; `gcloud` isn't installed).
 3. Then tick CP0 in `CHECKPOINTS.md`, set `\cpdone{0}` (already filled), bump the doc to v0.2.
@@ -25,11 +25,12 @@
 5. CP2: start the Kigali fixture: `ucm.ingest` STAC search + windowed reads for 2018 and 2023.
 
 ## Open questions for the user
-- OK to make the initial commit? Public or private GitHub repo? (Public = unlimited free CI minutes.)
+- Public or private GitHub repo? (Public = unlimited free CI minutes.)
 - Who is the stakeholder confirming the targets for CP1?
 
 ## Gotchas
 - TikZ `\foreach` lists: wrap labels containing commas in braces.
 - `\code{}` uses `\detokenize`, so write `~` paths with `\texttt{\textasciitilde/...}`.
 - The PyTorch CPU index must be installed *before* `pip install -e .`, or pip pulls CUDA wheels on Linux.
+- LaTeX build files (`*.aux`, `*.log`, `docs/technical/main.pdf`) are git-ignored; the user also builds in an editor.
 - `gh`, `gcloud` and `terraform` aren't installed locally.
