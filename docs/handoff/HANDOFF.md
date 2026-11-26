@@ -1,6 +1,6 @@
 # Handoff — 2026-11-27
 
-**Current checkpoint:** CP0 (repo and tooling ready); 6 of 7 exit criteria done.
+**Current checkpoint:** CP0 (repo and tooling ready); only the GCP budget alerts remain. CP work paused by the user.
 **Spend to date:** $0.00
 
 ## State
@@ -14,18 +14,18 @@
   0 errors). Chapters 1–3, 11 (cost) and Appendix A written; 4–10 and 12 are placeholders. Five TikZ
   figures: timeline, pipeline, city split, local dev, CI.
 - CP1: report date 2026-11-26; repo URL and reviewer dropped (change log).
-- Initial commit `bde6472` on `main` (77 files). Not pushed: user asked to hold off on GitHub.
+- Pushed to public repo https://github.com/vincentondeng/urban-change-mlops; `ci` green on `main`.
+- Technical doc redesigned: theme in `preamble.tex`, Sentinel-2 Nairobi cover (`cover.tex`,
+  `scripts/make_cover_image.py`, scene S2B_37MBU_20240914).
 
 ## Next steps
-1. CP0: when the user says so, create the GitHub repo, push, confirm `ci.yml` is green.
-2. CP0: Google Cloud project + budget alerts $10/25/50/100 before anything billable (user does this in
+1. CP0: Google Cloud project + budget alerts $10/25/50/100 before anything billable (user does this in
    the console; `gcloud` isn't installed).
-3. Then tick CP0 in `CHECKPOINTS.md`, set `\cpdone{0}` (already filled), bump the doc to v0.2.
-4. CP1: stakeholder confirmation of the section-3 targets.
-5. CP2: start the Kigali fixture: `ucm.ingest` STAC search + windowed reads for 2018 and 2023.
+2. Then tick CP0 in `CHECKPOINTS.md`, set `\cpdone{0}` (already filled), bump the doc to v0.2.
+3. CP1: stakeholder confirmation of the section-3 targets.
+4. CP2: start the Kigali fixture: `ucm.ingest` STAC search + windowed reads for 2018 and 2023.
 
 ## Open questions for the user
-- Public or private GitHub repo? (Public = unlimited free CI minutes.)
 - Who is the stakeholder confirming the targets for CP1?
 
 ## Gotchas
@@ -33,4 +33,5 @@
 - `\code{}` uses `\detokenize`, so write `~` paths with `\texttt{\textasciitilde/...}`.
 - The PyTorch CPU index must be installed *before* `pip install -e .`, or pip pulls CUDA wheels on Linux.
 - LaTeX build files (`*.aux`, `*.log`, `docs/technical/main.pdf`) are git-ignored; the user also builds in an editor.
-- `gh`, `gcloud` and `terraform` aren't installed locally.
+- `gh` installed and logged in; `gcloud` and `terraform` aren't installed.
+- CI warns that `actions/checkout@v4` and `setup-python@v5` run on deprecated Node 20; bump the versions when convenient.

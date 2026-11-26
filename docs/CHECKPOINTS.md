@@ -29,7 +29,7 @@ guides against the $100 cap; real spend goes in `cost_ledger.md`.
 - [x] MLflow local SQLite tracking works (`mlflow ui` shows a dummy run); ADR-002 accepted.
 - [x] `dvc.yaml` has the `eval` stage the appendix promises (ingest → validate → train → eval).
 - [x] Technical documentation set up (`make docs`); chapters 1–3 and cost written.
-- [ ] Initial commit; GitHub repo created; `ci.yml` green on the first PR.
+- [x] Initial commit; public repo github.com/vincentondeng/urban-change-mlops; `ci.yml` green (run 45897942289, 1m28s).
 - [ ] GCP project with billing **budget alerts at $10 / $25 / $50 / $100** (do this before any paid resource).
 
 ## CP1 — Inception accepted
